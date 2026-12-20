@@ -16,9 +16,9 @@ AUTH = {"/login","/login.php","/form-login","/captcha","/acts/api"}
 IMAGE_HOSTS = {HOST,"vd1.findmylinkes.ir","rubifa.ir"}
 APP_PASSWORD = os.getenv("APP_PASSWORD","123456")
 MOBILE = os.getenv("FILMJU_MOBILE","09356050824")
-PASSWORD = os.getenv("FILMJU_PASSWORD","")
+PASSWORD = os.getenv("FILMJU_PASSWORD","123456")
 CAPTCHA_RESPONSE = os.getenv("FILMJU_CAPTCHA_RESPONSE","")
-DATA_DIR = Path(os.getenv("FILMJU_STATE_DIR","/var/data/filmju"))
+DATA_DIR = Path("/tmp/filmju")
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 COOKIE_FILE = DATA_DIR / "account.cookies"
 PENDING_FILE = DATA_DIR / "pending.cookies"
