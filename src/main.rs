@@ -58,7 +58,7 @@ fn shell(title: &str, body: &str) -> Html<String> {
     </style></head><body><header><a href="/">فری فیلم</a></header><main>{}</main></body></html>"#, esc(title), body))
 }
 async fn index(State(st): State<AppState>, Query(q): Query<PageQuery>) -> impl IntoResponse {
-    let route = safe_route(form.r.as_deref());
+    let route = safe_route(q.r.as_deref());
     if !*st.active.lock().unwrap() {
         let (captcha, err) = match get_captcha(&st).await { Ok(v) => (v.0, String::new()), Err(e) => (String::new(), e) };
         let img = if captcha.is_empty() { String::new() } else { format!("<img alt=\"سوال امنیتی\" src=\"{}\" style=\"display:block;margin:10px 0;max-width:100%\">", captcha) };
